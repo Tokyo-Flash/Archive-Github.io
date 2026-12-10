@@ -340,7 +340,7 @@
       <button class="btn-primary" id="addBtn">허브에 추가하기</button>
     </div>
 
-    <section class="code-section" id="codeSection" style="display:none;">
+    <section class="code-section" id="codeSection">
       <div class="code-head">
         <div>
           <div style="font-size:15px;font-weight:800;">&lt;/&gt; 웹사이트 코드 바로 보기 · 복사</div>
@@ -578,14 +578,12 @@
     });
 
     document.getElementById('loadCodeBtn').addEventListener('click', () => {
-      if (!isAdmin) return;
       const repo = document.getElementById('codeRepoSelect').value;
       const file = document.getElementById('codeFileSelect').value;
       if (repo) fetchRepoCode(repo, file);
     });
 
     document.getElementById('copyCodeBtn').addEventListener('click', async () => {
-      if (!isAdmin) return;
       if (!currentCodeText) return showToast('먼저 코드를 불러와 주세요');
       try {
         await navigator.clipboard.writeText(currentCodeText);
@@ -626,9 +624,6 @@
         document.getElementById('adminBtn').textContent = '🔒 관리자';
         document.getElementById('adminBtn').classList.remove('active');
         document.getElementById('adminPanel').classList.remove('open');
-        document.getElementById('codeSection').style.display = 'none';
-        currentCodeText = '';
-        document.getElementById('codeOutput').textContent = '위에서 사이트를 고르고 불러오기 버튼을 눌러 주세요.';
         render();
         return;
       }
@@ -652,7 +647,6 @@
         document.getElementById('adminBtn').textContent = '🔓 관리자';
         document.getElementById('adminBtn').classList.add('active');
         document.getElementById('adminPanel').classList.add('open');
-        document.getElementById('codeSection').style.display = 'grid';
         render();
         showToast('관리자 모드 열림');
       } catch {
