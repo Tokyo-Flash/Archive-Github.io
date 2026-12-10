@@ -339,7 +339,7 @@
           <div style="font-size:12px;color:var(--muted);">저장소와 파일을 고르면 바로 복사할 수 있어요</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn-ghost" id="copyAllSitesBtn" style="font-size:12px;font-weight:700;">📦 전체 9개 한 번에 복사</button>
+          <button class="btn-ghost" id="copyAllSitesBtn" style="font-size:12px;font-weight:700;">📦 전체 사이트 한 번에 복사</button>
           <button class="btn-primary" id="copyCodeBtn" style="padding:8px 12px;font-size:12px;">📋 현재 코드 복사</button>
         </div>
       </div>
@@ -463,6 +463,21 @@
       fileSha = out.content.sha;
     }
 
+    function extractRepo(s) {
+      if (s.repo) return s.repo;
+      const m = String(s.url || '').match(/https?:\/\/tokyo-flash\.github\.io\/([^/?#]+)/i);
+      return m ? m[1] : '';
+    }
+    function getAllRepos() {
+      const repos = data.sites
+        .map(s => ({ repo: extractRepo(s), title: s.title }))
+        .filter(r => r.repo);
+      if (!repos.some(r => r.repo.toLowerCase() === 'archive-github.io')) {
+        repos.push({ repo: 'Archive-Github.io', title: 'SEUNGBO ARCHIVE (허브)' });
+      }
+      return repos;
+    }
+
     function render() {
       document.getElementById('catTabs').innerHTML = cats.map(c =>
         `<button class="tab ${activeCat === c ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
@@ -491,18 +506,18 @@
               ${s.repo ? `<span>${esc(s.repo)}</span>` : ''}
             </div>
           </div>
-          ${s.repo ? `<button class="code-btn" data-code-repo="${esc(s.repo)}">&lt;/&gt; 코드</button>` : ''}
+          ${extractRepo(s) ? `<button class="code-btn" data-code-repo="${esc(extractRepo(s))}">&lt;/&gt; 코드</button>` : ''}
           <span class="arrow">↗</span>
           ${isAdmin ? `<button class="del-btn" data-del="${esc(s.id)}">삭제</button>` : ''}
         </a>
       `).join('');
 
+      const repos = getAllRepos();
       const repoSel = document.getElementById('codeRepoSelect');
-      const repos = data.sites.filter(s => s.repo).map(s => ({ repo: s.repo, title: s.title }));
-      repos.push({ repo: 'Archive-Github.io', title: 'SEUNGBO ARCHIVE (허브)' });
       const prevVal = repoSel.value;
       repoSel.innerHTML = repos.map(r => `<option value="${esc(r.repo)}">${esc(r.title)} (${esc(r.repo)})</option>`).join('');
       if (prevVal && repos.some(r => r.repo === prevVal)) repoSel.value = prevVal;
+      document.getElementById('copyAllSitesBtn').textContent = `📦 전체 ${repos.length}개 한 번에 복사`;
     }
 
     let currentCodeText = '';
@@ -544,8 +559,7 @@
     document.getElementById('copyAllSitesBtn').addEventListener('click', async () => {
       const btn = document.getElementById('copyAllSitesBtn');
       const out = document.getElementById('codeOutput');
-      const repos = data.sites.filter(s => s.repo).map(s => ({ repo: s.repo, title: s.title }));
-      repos.push({ repo: 'Archive-Github.io', title: 'SEUNGBO ARCHIVE (허브)' });
+      const repos = getAllRepos();
       btn.textContent = '불러오는 중...';
       out.textContent = `전체 ${repos.length}개 사이트 index.html 불러오는 중...`;
 
@@ -576,7 +590,7 @@
       } catch (e) {
         out.textContent = e.message;
       } finally {
-        btn.textContent = '📦 전체 9개 한 번에 복사';
+        btn.textContent = `📦 전체 ${repos.length}개 한 번에 복사`;
       }
     });
 
