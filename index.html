@@ -109,7 +109,15 @@
       position: relative;
       transition: transform 0.12s ease, border-color 0.12s ease;
     }
-    .card:active { transform: scale(0.985); }
+    .card-link {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
     .icon-box {
       width: 44px;
       height: 44px;
@@ -493,20 +501,21 @@
       }
 
       grid.innerHTML = filtered.map(s => `
-        <a class="card" href="${esc(s.url)}" target="_blank" rel="noopener">
-          <div class="icon-box">${esc(s.icon || '🔗')}</div>
-          <div class="card-body">
-            <div class="card-title">${esc(s.title)}</div>
-            <div class="card-desc">${esc(s.desc)}</div>
-            <div class="card-meta">
-              <span class="tag">${esc(s.category)}</span>
-              ${s.repo ? `<span>${esc(s.repo)}</span>` : ''}
+        <div class="card">
+          <a class="card-link" href="${esc(s.url)}" target="_blank" rel="noopener">
+            <div class="icon-box">${esc(s.icon || '🔗')}</div>
+            <div class="card-body">
+              <div class="card-title">${esc(s.title)}</div>
+              <div class="card-desc">${esc(s.desc)}</div>
+              <div class="card-meta">
+                <span class="tag">${esc(s.category)}</span>
+                ${s.repo ? `<span>${esc(s.repo)}</span>` : ''}
+              </div>
             </div>
-          </div>
-          ${extractRepo(s) ? `<button class="code-btn" data-code-repo="${esc(extractRepo(s))}">&lt;/&gt; 코드</button>` : ''}
-          <span class="arrow">↗</span>
-          ${isAdmin ? `<button class="del-btn" data-del="${esc(s.id)}">삭제</button>` : ''}
-        </a>
+            <span class="arrow">↗</span>
+          </a>
+          ${isAdmin ? `<button type="button" class="del-btn" data-del="${esc(s.id)}">삭제</button>` : ''}
+        </div>
       `).join('');
 
       const repos = getAllRepos();
