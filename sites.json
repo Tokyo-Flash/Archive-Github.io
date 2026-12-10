@@ -32,7 +32,7 @@
     {
       "id": "wishlist",
       "icon": "🛍️",
-      "title": "위시리스트",
+      "title": "구매할 항목",
       "desc": "필요한 물건 · 구매 메모 · 분류별 정리",
       "category": "여행·일상",
       "url": "https://tokyo-flash.github.io/etc-Buying/",
