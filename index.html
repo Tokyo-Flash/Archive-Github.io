@@ -338,7 +338,10 @@
           <div style="font-size:15px;font-weight:800;">&lt;/&gt; 웹사이트 코드 바로 보기 · 복사</div>
           <div style="font-size:12px;color:var(--muted);">저장소와 파일을 고르면 바로 복사할 수 있어요</div>
         </div>
-        <button class="btn-primary" id="copyCodeBtn" style="padding:8px 12px;font-size:12px;">📋 전체 코드 복사</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn-ghost" id="copyAllSitesBtn" style="font-size:12px;font-weight:700;">📦 전체 9개 한 번에 복사</button>
+          <button class="btn-primary" id="copyCodeBtn" style="padding:8px 12px;font-size:12px;">📋 현재 코드 복사</button>
+        </div>
       </div>
       <div class="code-controls">
         <select id="codeRepoSelect"></select>
@@ -530,8 +533,51 @@
 
     document.getElementById('copyCodeBtn').addEventListener('click', async () => {
       if (!currentCodeText) return showToast('먼저 코드를 불러와 주세요');
-      await navigator.clipboard.writeText(currentCodeText);
-      showToast('전체 코드 복사 완료!');
+      try {
+        await navigator.clipboard.writeText(currentCodeText);
+        showToast('코드 복사 완료!');
+      } catch {
+        showToast('복사 권한을 확인해 주세요');
+      }
+    });
+
+    document.getElementById('copyAllSitesBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('copyAllSitesBtn');
+      const out = document.getElementById('codeOutput');
+      const repos = data.sites.filter(s => s.repo).map(s => ({ repo: s.repo, title: s.title }));
+      repos.push({ repo: 'Archive-Github.io', title: 'SEUNGBO ARCHIVE (허브)' });
+      btn.textContent = '불러오는 중...';
+      out.textContent = `전체 ${repos.length}개 사이트 index.html 불러오는 중...`;
+
+      const buildBundle = async () => {
+        const parts = await Promise.all(repos.map(async (r, i) => {
+          const res = await fetch(`https://raw.githubusercontent.com/${OWNER}/${r.repo}/main/index.html?t=${Date.now()}`);
+          const text = res.ok ? await res.text() : `/* 불러오기 실패 (${res.status}) */`;
+          return [
+            '================================================================================',
+            `[${i + 1}/${repos.length}] ${r.title} (${OWNER}/${r.repo}/index.html)`,
+            '================================================================================',
+            text
+          ].join('\n');
+        }));
+        return parts.join('\n\n');
+      };
+
+      try {
+        const bundle = await buildBundle();
+        currentCodeText = bundle;
+        out.textContent = bundle;
+        try {
+          await navigator.clipboard.writeText(bundle);
+          showToast(`전체 ${repos.length}개 코드 복사 완료!`);
+        } catch {
+          showToast('불러오기 완료! "📋 현재 코드 복사"를 한 번 더 눌러 주세요');
+        }
+      } catch (e) {
+        out.textContent = e.message;
+      } finally {
+        btn.textContent = '📦 전체 9개 한 번에 복사';
+      }
     });
 
     document.addEventListener('click', (e) => {
