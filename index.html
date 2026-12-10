@@ -625,6 +625,12 @@
     });
 
     document.getElementById('pwCancel').addEventListener('click', () => document.getElementById('pwBackdrop').classList.remove('open'));
+    document.getElementById('pwInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('pwConfirm').click();
+      }
+    });
     document.getElementById('pwConfirm').addEventListener('click', async () => {
       try {
         adminToken = await decryptToken(document.getElementById('pwInput').value.trim());
