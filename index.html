@@ -328,6 +328,8 @@
 
     <div class="grid" id="grid"></div>
 
+    <div id="loadError" style="display:none;margin-top:12px;padding:12px 14px;border:1px solid #eccaca;background:#fdf4f4;color:#b43c3c;border-radius:12px;font-size:13px;"></div>
+
     <div class="admin-panel" id="adminPanel" style="margin-top:20px;">
       <div style="font-size:13px;font-weight:700;">새 웹페이지 추가</div>
       <div class="form-grid">
@@ -365,9 +367,9 @@
     </section>
   </div>
 
-  <div class="backdrop" id="pwBackdrop">
+  <div class="backdrop" id="pwBackdrop" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
     <div class="modal">
-      <h3>관리자 잠금 해제</h3>
+      <h3 id="pwTitle">관리자 잠금 해제</h3>
       <input type="password" id="pwInput" placeholder="비밀번호 입력" />
       <div class="modal-actions">
         <button class="btn-ghost" id="pwCancel">취소</button>
@@ -376,9 +378,9 @@
     </div>
   </div>
 
-  <div class="backdrop" id="delBackdrop">
+  <div class="backdrop" id="delBackdrop" role="dialog" aria-modal="true" aria-labelledby="delTitle">
     <div class="modal">
-      <h3>이 링크를 목록에서 뺄까요?</h3>
+      <h3 id="delTitle">이 링크를 목록에서 뺄까요?</h3>
       <div id="delText" style="font-size:13px;color:var(--muted);"></div>
       <div class="modal-actions">
         <button class="btn-ghost" id="delCancel">취소</button>
@@ -403,6 +405,8 @@
     let activeCat = '전체';
     let query = '';
     let pendingDeleteId = null;
+    let loadError = '';
+    let lastFocusedEl = null;
 
     const cats = ['전체', '여행·일상', '기록·정리', '학습·도구'];
 
@@ -415,6 +419,23 @@
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2000);
     }
+    function openModal(id) {
+      lastFocusedEl = document.activeElement;
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if (lastFocusedEl && document.contains(lastFocusedEl)) lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (document.getElementById('pwBackdrop').classList.contains('open')) closeModal('pwBackdrop');
+      if (document.getElementById('delBackdrop').classList.contains('open')) {
+        pendingDeleteId = null;
+        closeModal('delBackdrop');
+      }
+    });
     function b64ToBytes(b64) {
       const bin = atob(b64);
       const arr = new Uint8Array(bin.length);
@@ -437,21 +458,26 @@
 
     async function loadData() {
       try {
-        const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/sites.json?ref=${BRANCH}&t=${Date.now()}`);
-        if (res.ok) {
-          const json = await res.json();
-          fileSha = json.sha;
-          const bytes = b64ToBytes(json.content.replace(/\n/g, ''));
-          data = JSON.parse(new TextDecoder().decode(bytes));
-        } else {
-          const r = await fetch(`./sites.json?t=${Date.now()}`);
-          data = await r.json();
-        }
-      } catch {
-        const r = await fetch(`./sites.json?t=${Date.now()}`);
+        const r = await fetch('./sites.json');
+        if (!r.ok) throw new Error('sites.json ' + r.status);
         data = await r.json();
+        if (!data || !Array.isArray(data.sites)) data = { sites: [] };
+        loadError = '';
+      } catch (e) {
+        data = { sites: [] };
+        loadError = '목록을 불러오지 못했어요. 네트워크를 확인하고 새로고침해 주세요.' + (e && e.message ? ' (' + e.message + ')' : '');
       }
       render();
+    }
+
+    async function fetchRemoteSha() {
+      const headers = { 'Accept': 'application/vnd.github+json' };
+      if (adminToken) headers['Authorization'] = `Bearer ${adminToken}`;
+      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/sites.json?ref=${BRANCH}`, { headers });
+      if (!res.ok) throw new Error('SHA 조회 실패: ' + res.status);
+      const json = await res.json();
+      fileSha = json.sha || null;
+      return fileSha;
     }
 
     async function saveToGitHub() {
@@ -459,15 +485,22 @@
       const bytes = new TextEncoder().encode(bodyStr);
       let bin = '';
       bytes.forEach(b => bin += String.fromCharCode(b));
-      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/sites.json`, {
+      const content = btoa(bin);
+      const send = (sha) => fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/sites.json`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${adminToken}`,
           'Accept': 'application/vnd.github+json',
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ message: 'Update archive links', content: btoa(bin), sha: fileSha, branch: BRANCH })
+        body: JSON.stringify({ message: 'Update archive links', content, ...(sha ? { sha } : {}), branch: BRANCH })
       });
+      let sha = fileSha || (await fetchRemoteSha());
+      let res = await send(sha);
+      if (res.status === 409) {
+        sha = await fetchRemoteSha();
+        res = await send(sha);
+      }
       if (!res.ok) throw new Error('저장 실패: ' + res.status);
       const out = await res.json();
       fileSha = out.content.sha;
@@ -500,12 +533,19 @@
       );
 
       const grid = document.getElementById('grid');
+      const errEl = document.getElementById('loadError');
+      if (errEl) {
+        errEl.style.display = loadError ? 'block' : 'none';
+        if (loadError) errEl.textContent = loadError;
+      }
       if (!filtered.length) {
-        grid.innerHTML = `<div style="font-size:13px;color:var(--muted);padding:12px;">검색 결과가 없어요.</div>`;
+        grid.innerHTML = `<div style="font-size:13px;color:var(--muted);padding:12px;">${loadError ? '목록을 불러오지 못했어요.' : '검색 결과가 없어요.'}</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(s => `
+      grid.innerHTML = filtered.map(s => {
+        const repo = extractRepo(s);
+        return `
         <div class="card">
           <a class="card-link" href="${esc(s.url)}" target="_blank" rel="noopener">
             <div class="icon-box">${esc(s.icon || '🔗')}</div>
@@ -519,8 +559,10 @@
             </div>
             <span class="arrow">↗</span>
           </a>
+          ${repo ? `<button class="code-btn" data-code-repo="${esc(repo)}" title="코드 보기">&lt;/&gt; 코드</button>` : ''}
+          ${isAdmin ? `<button class="del-btn" data-del="${esc(s.id)}">삭제</button>` : ''}
         </div>
-      `).join('');
+      `;}).join('');
 
       const repos = getAllRepos();
       const repoSel = document.getElementById('codeRepoSelect');
@@ -614,12 +656,13 @@
       if (tab) { activeCat = tab.dataset.cat; render(); return; }
       const del = e.target.closest('[data-del]');
       if (del) {
+        if (!isAdmin) return;
         e.preventDefault();
         e.stopPropagation();
         pendingDeleteId = del.dataset.del;
         const target = data.sites.find(s => s.id === pendingDeleteId);
         document.getElementById('delText').textContent = target ? target.title : '';
-        document.getElementById('delBackdrop').classList.add('open');
+        openModal('delBackdrop');
       }
     });
 
@@ -634,7 +677,7 @@
         return;
       }
       document.getElementById('pwInput').value = '';
-      document.getElementById('pwBackdrop').classList.add('open');
+      openModal('pwBackdrop');
       setTimeout(() => document.getElementById('pwInput').focus(), 50);
     });
 
@@ -646,7 +689,7 @@
       document.getElementById('adminPanel').classList.add('open');
     }
 
-    document.getElementById('pwCancel').addEventListener('click', () => document.getElementById('pwBackdrop').classList.remove('open'));
+    document.getElementById('pwCancel').addEventListener('click', () => closeModal('pwBackdrop'));
     document.getElementById('pwInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -658,7 +701,7 @@
         const token = await decryptToken(document.getElementById('pwInput').value.trim());
         try { localStorage.setItem(ADMIN_STORE_KEY, token); } catch {}
         applyAdminState(token);
-        document.getElementById('pwBackdrop').classList.remove('open');
+        closeModal('pwBackdrop');
         render();
         showToast('관리자 모드 열림');
       } catch {
@@ -697,13 +740,13 @@
 
     document.getElementById('delCancel').addEventListener('click', () => {
       pendingDeleteId = null;
-      document.getElementById('delBackdrop').classList.remove('open');
+      closeModal('delBackdrop');
     });
     document.getElementById('delConfirm').addEventListener('click', async () => {
       if (!pendingDeleteId) return;
       data.sites = data.sites.filter(s => s.id !== pendingDeleteId);
       pendingDeleteId = null;
-      document.getElementById('delBackdrop').classList.remove('open');
+      closeModal('delBackdrop');
       try {
         await saveToGitHub();
         render();
