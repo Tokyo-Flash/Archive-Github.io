@@ -317,7 +317,14 @@
       <button class="btn-ghost" id="adminBtn">🔒 관리자</button>
     </header>
 
-    <div class="admin-panel" id="adminPanel">
+    <div class="controls">
+      <input class="search" id="searchInput" placeholder="사이트 이름이나 설명 검색..." />
+      <div class="tabs" id="catTabs"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="admin-panel" id="adminPanel" style="margin-top:20px;">
       <div style="font-size:13px;font-weight:700;">새 웹페이지 추가</div>
       <div class="form-grid">
         <input id="inIcon" placeholder="아이콘" value="🔗" />
@@ -332,13 +339,6 @@
       </select>
       <button class="btn-primary" id="addBtn">허브에 추가하기</button>
     </div>
-
-    <div class="controls">
-      <input class="search" id="searchInput" placeholder="사이트 이름이나 설명 검색..." />
-      <div class="tabs" id="catTabs"></div>
-    </div>
-
-    <div class="grid" id="grid"></div>
 
     <section class="code-section" id="codeSection" style="display:none;">
       <div class="code-head">
