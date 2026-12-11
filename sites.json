@@ -73,6 +73,15 @@
       "category": "학습·도구",
       "url": "https://tokyo-flash.github.io/cylinder-annulus-simulation/",
       "repo": "cylinder-annulus-simulation"
+    },
+    {
+      "id": "workroom",
+      "icon": "💬",
+      "title": "작업공유방",
+      "desc": "작업 톡방 · 뮤즈·피클 작업 완료 공유",
+      "category": "기록·정리",
+      "url": "https://tokyo-flash.github.io/Muse-Pickle-WorkingRoom/",
+      "repo": "Muse-Pickle-WorkingRoom"
     }
   ]
 }
