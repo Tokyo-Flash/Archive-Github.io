@@ -413,6 +413,15 @@
     function esc(s) {
       return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
+    function safeHttpsUrl(value) {
+      try {
+        const url = new URL(String(value || ''));
+        return url.protocol === 'https:' ? url.href : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -545,9 +554,14 @@
 
       grid.innerHTML = filtered.map(s => {
         const repo = extractRepo(s);
+        const safeUrl = safeHttpsUrl(s.url);
+        const cardStart = safeUrl
+          ? `<a class="card-link" href="${esc(safeUrl)}" target="_blank" rel="noopener">`
+          : '<div class="card-link" aria-disabled="true">';
+        const cardEnd = safeUrl ? '</a>' : '</div>';
         return `
         <div class="card">
-          <a class="card-link" href="${esc(s.url)}" target="_blank" rel="noopener">
+          ${cardStart}
             <div class="icon-box">${esc(s.icon || '🔗')}</div>
             <div class="card-body">
               <div class="card-title">${esc(s.title)}</div>
@@ -557,8 +571,8 @@
                 ${s.repo ? `<span>${esc(s.repo)}</span>` : ''}
               </div>
             </div>
-            <span class="arrow">↗</span>
-          </a>
+            <span class="arrow">${safeUrl ? '↗' : ''}</span>
+          ${cardEnd}
           ${repo ? `<button class="code-btn" data-code-repo="${esc(repo)}" title="코드 보기">&lt;/&gt; 코드</button>` : ''}
           ${isAdmin ? `<button class="del-btn" data-del="${esc(s.id)}">삭제</button>` : ''}
         </div>
@@ -718,13 +732,16 @@
       const title = document.getElementById('inTitle').value.trim();
       const url = document.getElementById('inUrl').value.trim();
       if (!title || !url) return showToast('제목과 URL을 입력해 주세요');
+      const safeUrl = safeHttpsUrl(url);
+      if (!safeUrl) return showToast('https://로 시작하는 유효한 주소만 등록할 수 있어요');
+      const previousSites = JSON.parse(JSON.stringify(data.sites));
       data.sites.unshift({
         id: 's' + Date.now(),
         icon: document.getElementById('inIcon').value.trim() || '🔗',
         title,
         desc: document.getElementById('inDesc').value.trim(),
         category: document.getElementById('inCat').value,
-        url
+        url: safeUrl
       });
       try {
         await saveToGitHub();
@@ -734,6 +751,8 @@
         render();
         showToast('추가 완료!');
       } catch (e) {
+        data.sites = previousSites;
+        render();
         showToast(e.message);
       }
     });
@@ -744,6 +763,7 @@
     });
     document.getElementById('delConfirm').addEventListener('click', async () => {
       if (!pendingDeleteId) return;
+      const previousSites = JSON.parse(JSON.stringify(data.sites));
       data.sites = data.sites.filter(s => s.id !== pendingDeleteId);
       pendingDeleteId = null;
       closeModal('delBackdrop');
@@ -752,6 +772,8 @@
         render();
         showToast('삭제 완료!');
       } catch (e) {
+        data.sites = previousSites;
+        render();
         showToast(e.message);
       }
     });
