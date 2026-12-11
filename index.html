@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Archive" />
-  <title>SEUNGBO ARCHIVE</title>
-  <meta name="description" content="SEUNGBO ARCHIVE. 제작한 모든 웹페이지와 도구를 한곳에 모아 둔 아카이브 허브." />
+  <meta name="apple-mobile-web-app-title" content="사이트 모음" />
+  <title>사이트 모음</title>
+  <meta name="description" content="사이트 모음. 제작한 모든 웹페이지와 도구를 한곳에 모아 둔 아카이브 허브." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tokyo-flash.github.io/Archive-Github.io/" />
   <meta name="google-site-verification" content="lVM3pWuEcfrztRC3gtB-I_K-XL2TiiXlfY2x2NL_46o" />
@@ -315,7 +315,7 @@
     <header>
       <div>
         <div class="eyebrow">TOKYO-FLASH</div>
-        <h1>SEUNGBO ARCHIVE</h1>
+        <h1>사이트 모음</h1>
         <div class="sub">내가 만든 웹페이지 모음 · 홈 화면에 추가해 두세요</div>
       </div>
       <button class="btn-ghost" id="adminBtn">🔒 관리자</button>
@@ -516,7 +516,7 @@
         .map(s => ({ repo: extractRepo(s), title: s.title }))
         .filter(r => r.repo);
       if (!repos.some(r => r.repo.toLowerCase() === 'archive-github.io')) {
-        repos.push({ repo: 'Archive-Github.io', title: 'SEUNGBO ARCHIVE (허브)' });
+        repos.push({ repo: 'Archive-Github.io', title: '사이트 모음 (허브)' });
       }
       return repos;
     }
