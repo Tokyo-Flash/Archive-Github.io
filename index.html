@@ -527,10 +527,13 @@
       ).join('');
 
       const q = query.trim().toLowerCase();
-      const filtered = data.sites.filter(s =>
+      const matched = data.sites.filter(s =>
         (activeCat === '전체' || s.category === activeCat) &&
         (!q || (s.title + ' ' + s.desc + ' ' + (s.repo || '')).toLowerCase().includes(q))
       );
+      // 작업톡방 카드는 항상 맨 위에 고정 (승보 님 지시 2026-12-12)
+      const isWorkroom = (s) => s.id === 'workroom' || extractRepo(s).toLowerCase() === 'muse-pickle-workingroom';
+      const filtered = matched.filter(isWorkroom).concat(matched.filter(s => !isWorkroom(s)));
 
       const grid = document.getElementById('grid');
       const errEl = document.getElementById('loadError');
