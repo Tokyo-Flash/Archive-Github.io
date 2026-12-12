@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="사이트 모음" />
+  <title>사이트 모음</title>
+  <meta name="description" content="사이트 모음. 제작한 모든 웹페이지와 도구를 한곳에 모아 둔 아카이브 허브." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tokyo-flash.github.io/Archive-Github.io/" />
+  <meta name="google-site-verification" content="lVM3pWuEcfrztRC3gtB-I_K-XL2TiiXlfY2x2NL_46o" />
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --soft: #efede8;
+      --ink: #171717;
+      --muted: #6e6c66;
+      --line: #e4e1da;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 64px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 32px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    h1 { margin: 2px 0 4px; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
+    .sub { font-size: 13px; color: var(--muted); }
+    .btn-ghost {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-ghost.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .controls {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .search {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+    }
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .card-link {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .icon-box img{width:44px;height:44px;border-radius:12px;object-fit:cover;display:block}
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--soft);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .card-body { min-width: 0; flex: 1; }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-meta {
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .tag {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+    .arrow { color: var(--muted); font-size: 15px; flex-shrink: 0; }
+    .code-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .code-btn:hover { background: var(--soft); }
+    .code-section {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .code-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .code-controls select {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--bg);
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    .code-pre {
+      margin: 0;
+      padding: 12px;
+      background: #171717;
+      color: #f4f4f2;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      max-height: 360px;
+      overflow: auto;
+      white-space: pre;
+    }
+    .del-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      border: 1px solid #eccaca;
+      background: #fdf4f4;
+      color: #b43c3c;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-panel {
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: none;
+      gap: 8px;
+    }
+    .admin-panel.open { display: grid; }
+    .form-grid { display: grid; grid-template-columns: 72px 1fr; gap: 8px; }
+    .admin-panel input, .admin-panel select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 13px;
+      font-family: inherit;
+      background: var(--bg);
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.36);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .backdrop.open { display: grid; }
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .modal h3 { margin: 0; font-size: 16px; }
+    .modal input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">TOKYO-FLASH</div>
+        <h1>사이트 모음</h1>
+        <div class="sub">내가 만든 웹페이지 모음 · 홈 화면에 추가해 두세요</div>
+      </div>
+      <button class="btn-ghost" id="adminBtn">🔒 관리자</button>
+    </header>
+
+    <div class="controls">
+      <input class="search" id="searchInput" placeholder="사이트 이름이나 설명 검색..." />
+      <div class="tabs" id="catTabs"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div id="loadError" style="display:none;margin-top:12px;padding:12px 14px;border:1px solid #eccaca;background:#fdf4f4;color:#b43c3c;border-radius:12px;font-size:13px;"></div>
+
+    <div class="admin-panel" id="adminPanel" style="margin-top:20px;">
+      <div style="font-size:13px;font-weight:700;">새 웹페이지 추가</div>
+      <div class="form-grid">
+        <input id="inIcon" placeholder="아이콘" value="🔗" />
+        <input id="inTitle" placeholder="사이트 제목" />
+      </div>
+      <input id="inDesc" placeholder="한 줄 설명" />
+      <input id="inUrl" placeholder="URL (https://...)" />
+      <select id="inCat">
+        <option value="여행·일상">여행·일상</option>
+        <option value="기록·정리">기록·정리</option>
+        <option value="학습·도구">학습·도구</option>
+      </select>
+      <button class="btn-primary" id="addBtn">허브에 추가하기</button>
+    </div>
+
+    <section class="code-section" id="codeSection">
+      <div class="code-head">
+        <div>
+          <div style="font-size:15px;font-weight:800;">&lt;/&gt; 웹사이트 코드 바로 보기 · 복사</div>
+          <div style="font-size:12px;color:var(--muted);">저장소와 파일을 고르면 바로 복사할 수 있어요</div>
+        </div>
+        <button class="btn-primary" id="copyCodeBtn" style="padding:8px 12px;font-size:12px;">📋 전체 코드 복사</button>
+      </div>
+      <div class="code-controls">
+        <select id="codeRepoSelect"></select>
+        <select id="codeFileSelect">
+          <option value="index.html">index.html</option>
+          <option value="data.json">data.json</option>
+          <option value="sites.json">sites.json</option>
+        </select>
+        <button class="btn-ghost" id="loadCodeBtn">불러오기</button>
+      </div>
+      <pre class="code-pre" id="codeOutput">위에서 사이트를 고르거나 카드의 '&lt;/&gt; 코드' 버튼을 눌러 주세요.</pre>
+    </section>
+  </div>
+
+  <div class="backdrop" id="pwBackdrop" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <div class="modal">
+      <h3 id="pwTitle">관리자 잠금 해제</h3>
+      <input type="password" id="pwInput" placeholder="비밀번호 입력" />
+      <div class="modal-actions">
+        <button class="btn-ghost" id="pwCancel">취소</button>
+        <button class="btn-primary" id="pwConfirm">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="delBackdrop" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+    <div class="modal">
+      <h3 id="delTitle">이 링크를 목록에서 뺄까요?</h3>
+      <div id="delText" style="font-size:13px;color:var(--muted);"></div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="delCancel">취소</button>
+        <button class="del-btn" style="position:static;padding:8px 12px;" id="delConfirm">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const OWNER = 'Tokyo-Flash';
+    const REPO = 'Archive-Github.io';
+    const BRANCH = 'main';
+    const ADMIN_BOX = {"salt":"IrwvNdJ17KR1Pt/VyCOZKg==","iv":"MR8KouSVL6rzso7+","data":"zipzRmj5chAQtsY6SK8foIYNBjp2E8rZoX6O+yb2c4Ru3X78A1TRm/JgEwmVk9utWry1IqYD+US+5jDsT5rSymwE04QfuDzkN6ng5H400NwVh5+0RMMpVYuuorluvQFS9C2Xt5ZLiOCVzffIZw==","iterations":250000};
+
+    let data = { sites: [] };
+    let fileSha = null;
+    let adminToken = '';
+    let isAdmin = false;
+    const ADMIN_STORE_KEY = 'archive_hub_admin_token_v1';
+    let activeCat = '전체';
+    let query = '';
+    let pendingDeleteId = null;
+    let loadError = '';
+    let lastFocusedEl = null;
+
+    const cats = ['전체', '여행·일상', '기록·정리', '학습·도구'];
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+    function openModal(id) {
+      lastFocusedEl = document.activeElement;
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if (lastFocusedEl && document.contains(lastFocusedEl)) lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (document.getElementById('pwBackdrop').classList.contains('open')) closeModal('pwBackdrop');
+      if (document.getElementById('delBackdrop').classList.contains('open')) {
+        pendingDeleteId = null;
+        closeModal('delBackdrop');
+      }
+    });
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+    async function decryptToken(pw) {
+      const subtle = window.crypto.subtle;
+      const baseKey = await subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      const key = await subtle.deriveKey(
+        { name: 'PBKDF2', salt: b64ToBytes(ADMIN_BOX.salt), iterations: ADMIN_BOX.iterations, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      const plain = await subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(ADMIN_BOX.iv) }, key, b64ToBytes(ADMIN_BOX.data));
+      return new TextDecoder().decode(plain);
+    }
+
+    async function loadData() {
+      try {
+        const r = await fetch('./sites.json');
+        if (!r.ok) throw new Error('sites.json ' + r.status);
+        data = await r.json();
+        if (!data || !Array.isArray(data.sites)) data = { sites: [] };
+        loadError = '';
+      } catch (e) {
+        data = { sites: [] };
+        loadError = '목록을 불러오지 못했어요. 네트워크를 확인하고 새로고침해 주세요.' + (e && e.message ? ' (' + e.message + ')' : '');
+      }
+      render();
+    }
+
+    async function fetchRemoteSha() {
+      const headers = { 'Accept': 'application/vnd.github+json' };
+      if (adminToken) headers['Authorization'] = `Bearer ${adminToken}`;
+      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/sites.json?ref=${BRANCH}`, { headers });
+      if (!res.ok) throw new Error('SHA 조회 실패: ' + res.status);
+      const json = await res.json();
+      fileSha = json.sha || null;
+      return fileSha;
+    }
+
+    async function saveToGitHub() {
+      const bodyStr = JSON.stringify(data, null, 2);
+      const bytes = new TextEncoder().encode(bodyStr);
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      const content = btoa(bin);
+      const send = (sha) => fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/sites.json`, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${adminToken}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ message: 'Update archive links', content, ...(sha ? { sha } : {}), branch: BRANCH })
+      });
+      let sha = fileSha || (await fetchRemoteSha());
+      let res = await send(sha);
+      if (res.status === 409) {
+        sha = await fetchRemoteSha();
+        res = await send(sha);
+      }
+      if (!res.ok) throw new Error('저장 실패: ' + res.status);
+      const out = await res.json();
+      fileSha = out.content.sha;
+    }
+
+    function extractRepo(s) {
+      if (s.repo) return s.repo;
+      const m = String(s.url || '').match(/https?:\/\/tokyo-flash\.github\.io\/([^/?#]+)/i);
+      return m ? m[1] : '';
+    }
+    function getAllRepos() {
+      const repos = data.sites
+        .map(s => ({ repo: extractRepo(s), title: s.title }))
+        .filter(r => r.repo);
+      if (!repos.some(r => r.repo.toLowerCase() === 'archive-github.io')) {
+        repos.push({ repo: 'Archive-Github.io', title: '사이트 모음 (허브)' });
+      }
+      return repos;
+    }
+
+    function render() {
+      document.getElementById('catTabs').innerHTML = cats.map(c =>
+        `<button class="tab ${activeCat === c ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
+      ).join('');
+
+      const q = query.trim().toLowerCase();
+      const matched = data.sites.filter(s =>
+        (activeCat === '전체' || s.category === activeCat) &&
+        (!q || (s.title + ' ' + s.desc + ' ' + (s.repo || '')).toLowerCase().includes(q))
+      );
+      // 작업톡방 카드는 항상 맨 위에 고정 (승보 님 지시 2026-12-12)
+      const isWorkroom = (s) => s.id === 'workroom' || extractRepo(s).toLowerCase() === 'muse-pickle-workingroom';
+      const filtered = matched.filter(isWorkroom).concat(matched.filter(s => !isWorkroom(s)));
+
+      const grid = document.getElementById('grid');
+      const errEl = document.getElementById('loadError');
+      if (errEl) {
+        errEl.style.display = loadError ? 'block' : 'none';
+        if (loadError) errEl.textContent = loadError;
+      }
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="font-size:13px;color:var(--muted);padding:12px;">${loadError ? '목록을 불러오지 못했어요.' : '검색 결과가 없어요.'}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => {
+        const repo = extractRepo(s);
+        return `
+        <div class="card">
+          <a class="card-link" href="${esc(s.url)}" target="_blank" rel="noopener">
+            <div class="icon-box">${s.iconImg ? `<img src="${esc(s.iconImg)}" alt="">` : esc(s.icon || '🔗')}</div>
+            <div class="card-body">
+              <div class="card-title">${esc(s.title)}</div>
+              <div class="card-desc">${esc(s.desc)}</div>
+              <div class="card-meta">
+                <span class="tag">${esc(s.category)}</span>
+                ${s.repo ? `<span>${esc(s.repo)}</span>` : ''}
+              </div>
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+          ${repo ? `<button class="code-btn" data-code-repo="${esc(repo)}" title="코드 보기">&lt;/&gt; 코드</button>` : ''}
+          ${isAdmin ? `<button class="del-btn" data-del="${esc(s.id)}">삭제</button>` : ''}
+        </div>
+      `;}).join('');
+
+      const repos = getAllRepos();
+      const repoSel = document.getElementById('codeRepoSelect');
+      const prevVal = repoSel.value;
+      repoSel.innerHTML =
+        `<option value="__ALL__">📦 전체 ${repos.length}개 사이트 코드 한 번에 보기</option>` +
+        repos.map(r => `<option value="${esc(r.repo)}">${esc(r.title)} (${esc(r.repo)})</option>`).join('');
+      if (prevVal && (prevVal === '__ALL__' || repos.some(r => r.repo === prevVal))) {
+        repoSel.value = prevVal;
+      }
+      document.getElementById('codeFileSelect').disabled = (repoSel.value === '__ALL__');
+    }
+
+    let currentCodeText = '';
+    async function fetchAllReposCode() {
+      const out = document.getElementById('codeOutput');
+      const repos = getAllRepos();
+      out.textContent = `전체 ${repos.length}개 사이트 index.html 불러오는 중...`;
+      currentCodeText = '';
+      try {
+        const parts = await Promise.all(repos.map(async (r, i) => {
+          const res = await fetch(`https://raw.githubusercontent.com/${OWNER}/${r.repo}/main/index.html?t=${Date.now()}`);
+          const text = res.ok ? await res.text() : `/* 불러오기 실패 (${res.status}) */`;
+          return [
+            '================================================================================',
+            `[${i + 1}/${repos.length}] ${r.title} (${OWNER}/${r.repo}/index.html)`,
+            '================================================================================',
+            text
+          ].join('\n');
+        }));
+        currentCodeText = parts.join('\n\n');
+        out.textContent = currentCodeText;
+      } catch (e) {
+        out.textContent = e.message;
+      }
+    }
+
+    async function fetchRepoCode(repo, file) {
+      if (repo === '__ALL__') return fetchAllReposCode();
+      const out = document.getElementById('codeOutput');
+      out.textContent = `${repo}/${file} 불러오는 중...`;
+      currentCodeText = '';
+      try {
+        const res = await fetch(`https://raw.githubusercontent.com/${OWNER}/${repo}/main/${file}?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`파일을 찾을 수 없어요 (${res.status})`);
+        currentCodeText = await res.text();
+        out.textContent = currentCodeText;
+      } catch (e) {
+        out.textContent = e.message;
+      }
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      query = e.target.value;
+      render();
+    });
+
+    document.getElementById('codeRepoSelect').addEventListener('change', (e) => {
+      document.getElementById('codeFileSelect').disabled = (e.target.value === '__ALL__');
+    });
+
+    document.getElementById('loadCodeBtn').addEventListener('click', () => {
+      const repo = document.getElementById('codeRepoSelect').value;
+      const file = document.getElementById('codeFileSelect').value;
+      if (repo) fetchRepoCode(repo, file);
+    });
+
+    document.getElementById('copyCodeBtn').addEventListener('click', async () => {
+      if (!currentCodeText) return showToast('먼저 코드를 불러와 주세요');
+      try {
+        await navigator.clipboard.writeText(currentCodeText);
+        showToast('전체 코드 복사 완료!');
+      } catch {
+        showToast('복사 권한을 확인해 주세요');
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const codeBtn = e.target.closest('[data-code-repo]');
+      if (codeBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const repo = codeBtn.dataset.codeRepo;
+        document.getElementById('codeRepoSelect').value = repo;
+        document.getElementById('codeFileSelect').value = 'index.html';
+        document.getElementById('codeSection').scrollIntoView({ behavior: 'smooth' });
+        fetchRepoCode(repo, 'index.html');
+        return;
+      }
+      const tab = e.target.closest('[data-cat]');
+      if (tab) { activeCat = tab.dataset.cat; render(); return; }
+      const del = e.target.closest('[data-del]');
+      if (del) {
+        if (!isAdmin) return;
+        e.preventDefault();
+        e.stopPropagation();
+        pendingDeleteId = del.dataset.del;
+        const target = data.sites.find(s => s.id === pendingDeleteId);
+        document.getElementById('delText').textContent = target ? target.title : '';
+        openModal('delBackdrop');
+      }
+    });
+
+    document.getElementById('adminBtn').addEventListener('click', () => {
+      if (isAdmin) {
+        isAdmin = false; adminToken = '';
+        try { localStorage.removeItem(ADMIN_STORE_KEY); } catch {}
+        document.getElementById('adminBtn').textContent = '🔒 관리자';
+        document.getElementById('adminBtn').classList.remove('active');
+        document.getElementById('adminPanel').classList.remove('open');
+        render();
+        return;
+      }
+      document.getElementById('pwInput').value = '';
+      openModal('pwBackdrop');
+      setTimeout(() => document.getElementById('pwInput').focus(), 50);
+    });
+
+    function applyAdminState(token) {
+      adminToken = token;
+      isAdmin = true;
+      document.getElementById('adminBtn').textContent = '🔓 관리자';
+      document.getElementById('adminBtn').classList.add('active');
+      document.getElementById('adminPanel').classList.add('open');
+    }
+
+    document.getElementById('pwCancel').addEventListener('click', () => closeModal('pwBackdrop'));
+    document.getElementById('pwInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('pwConfirm').click();
+      }
+    });
+    document.getElementById('pwConfirm').addEventListener('click', async () => {
+      try {
+        const token = await decryptToken(document.getElementById('pwInput').value.trim());
+        try { localStorage.setItem(ADMIN_STORE_KEY, token); } catch {}
+        applyAdminState(token);
+        closeModal('pwBackdrop');
+        render();
+        showToast('관리자 모드 열림');
+      } catch {
+        showToast('비밀번호가 달라요');
+      }
+    });
+
+    try {
+      const savedToken = localStorage.getItem(ADMIN_STORE_KEY);
+      if (savedToken) applyAdminState(savedToken);
+    } catch {}
+
+    document.getElementById('addBtn').addEventListener('click', async () => {
+      const title = document.getElementById('inTitle').value.trim();
+      const url = document.getElementById('inUrl').value.trim();
+      if (!title || !url) return showToast('제목과 URL을 입력해 주세요');
+      data.sites.unshift({
+        id: 's' + Date.now(),
+        icon: document.getElementById('inIcon').value.trim() || '🔗',
+        title,
+        desc: document.getElementById('inDesc').value.trim(),
+        category: document.getElementById('inCat').value,
+        url
+      });
+      try {
+        await saveToGitHub();
+        document.getElementById('inTitle').value = '';
+        document.getElementById('inDesc').value = '';
+        document.getElementById('inUrl').value = '';
+        render();
+        showToast('추가 완료!');
+      } catch (e) {
+        showToast(e.message);
+      }
+    });
+
+    document.getElementById('delCancel').addEventListener('click', () => {
+      pendingDeleteId = null;
+      closeModal('delBackdrop');
+    });
+    document.getElementById('delConfirm').addEventListener('click', async () => {
+      if (!pendingDeleteId) return;
+      data.sites = data.sites.filter(s => s.id !== pendingDeleteId);
+      pendingDeleteId = null;
+      closeModal('delBackdrop');
+      try {
+        await saveToGitHub();
+        render();
+        showToast('삭제 완료!');
+      } catch (e) {
+        showToast(e.message);
+      }
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
