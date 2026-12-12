@@ -102,32 +102,11 @@
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 10px;
     }
-    .card {
-    display: flex;
-    align-items: flex-start;
-      gap: 14px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 12px;
-      text-decoration: none;
-      color: inherit;
-      position: relative;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-    }
-    .card-link {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-      text-decoration: none;
-      color: inherit;
-    }
+    .card { display: flex; align-items: stretch; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0; text-decoration: none; color: inherit; position: relative; transition: transform 0.12s ease, border-color 0.12s ease; }
+    .card-link { display: flex; flex-direction: row; align-items: center; gap: 14px; padding: 16px; color: inherit; text-decoration: none; height: 100%; box-sizing: border-box; }
     .icon-box img{width:100%;height:100%;border-radius:14px;object-fit:cover;display:block}
     .icon-box {
-    width: 50%;
+    width: 104px; flex: 0 0 104px;
     align-self: center;
     height: auto;
     aspect-ratio: 1 / 1;
@@ -538,8 +517,7 @@
         (!q || (s.title + ' ' + s.desc + ' ' + (s.repo || '')).toLowerCase().includes(q))
       );
       // 작업톡방 카드는 항상 맨 위에 고정 (승보 님 지시 2026-12-12)
-      const isWorkroom = (s) => s.id === 'workroom' || extractRepo(s).toLowerCase() === 'muse-pickle-workingroom';
-      const filtered = matched.filter(isWorkroom).concat(matched.filter(s => !isWorkroom(s)));
+      const pinOrder = (s) => (s.id === 'workroom' || extractRepo(s).toLowerCase() === 'muse-pickle-workingroom') ? 0 : (s.id === 'backup' || extractRepo(s).toLowerCase() === 'muse-pickle-workingroom-backup') ? 1 : 2;         const filtered = matched.map((s, i) => [s, i]).sort((a, b) => pinOrder(a[0]) - pinOrder(b[0]) || a[1] - b[1]).map(x => x[0]);
 
       const grid = document.getElementById('grid');
       const errEl = document.getElementById('loadError');
@@ -568,7 +546,6 @@
             </div>
             <span class="arrow">↗</span>
           </a>
-          ${repo ? `<button class="code-btn" data-code-repo="${esc(repo)}" title="코드 보기">&lt;/&gt; 코드</button>` : ''}
           ${isAdmin ? `<button class="del-btn" data-del="${esc(s.id)}">삭제</button>` : ''}
         </div>
       `;}).join('');
