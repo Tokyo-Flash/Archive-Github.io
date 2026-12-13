@@ -363,7 +363,8 @@
         <option value="공부·학교">공부·학교</option>
         <option value="여행·기록">여행·기록</option>
         <option value="애플">애플</option>
-        <option value="기타·시뮬레이션">기타·시뮬레이션</option>
+        <option value="기타">기타</option>
+        <option value="LLM이 만든 것">LLM이 만든 것</option>
       </select>
       <button class="btn-primary" id="addBtn">허브에 추가하기</button>
     </div>
@@ -432,7 +433,7 @@
     let lastFocusedEl = null;
     let isSaving = false;
 
-    const cats = ['작업·자주 쓰는 것', '금융·소비', '공부·학교', '여행·기록', '애플', '기타·시뮬레이션'];
+    const cats = ['작업·자주 쓰는 것', '금융·소비', '공부·학교', '여행·기록', '애플', '기타', 'LLM이 만든 것'];
 
     function esc(s) {
       return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');

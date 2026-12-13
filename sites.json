@@ -127,7 +127,7 @@
       "icon": "📐",
       "title": "원통·원껍질 시뮬레이션",
       "desc": "접촉 길이 인터랙티브 시뮬레이션",
-      "category": "기타·시뮬레이션",
+      "category": "LLM이 만든 것",
       "url": "https://tokyo-flash.github.io/cylinder-annulus-simulation/",
       "repo": "cylinder-annulus-simulation",
       "iconImg": "icon-8.jpg"
