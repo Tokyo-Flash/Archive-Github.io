@@ -10,7 +10,7 @@
       "category": "기록·정리",
       "url": "https://tokyo-flash.github.io/Muse-Pickle-WorkingRoom/",
       "repo": "Muse-Pickle-WorkingRoom",
-      "iconImg": "workroom-icon.png"     },     { "id": "backup", "icon": "💬", "title": "대피소 톡방", "desc": "작업톡방 예비 웹사이트", "category": "기록·정리", "url": "https://tokyo-flash.github.io/Muse-Pickle-WorkingRoom-Backup/", "repo": "Muse-Pickle-WorkingRoom-Backup", "iconImg": "backup-icon.jpg" },
+      "iconImg": "workroom-icon.png"     },     { "id": "backup", "icon": "💬", "title": "대피소 톡방", "desc": "작업톡방 예비 웹사이트", "category": "기록·정리", "url": "https://tokyo-flash.github.io/Muse-Pickle-WorkingRoom-Backup/", "repo": "Muse-Pickle-WorkingRoom-Backup", "iconImg": "backup-icon.jpg" }, {"id": "globe", "icon": "🌍", "title": "3D 지구본 발자취 일기장", "desc": "3D 지구본에 여행 발자취와 기록을 남기는 일기장", "category": "여행·일상", "url": "https://tokyo-flash.github.io/globe-footprint-diary/", "repo": "globe-footprint-diary", "iconImg": "globe-icon.jpg"},
     {
       "id": "fukuoka",
       "icon": "✈️",
