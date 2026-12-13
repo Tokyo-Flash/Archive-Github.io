@@ -493,7 +493,7 @@
 
     async function loadData() {
       try {
-        const r = await fetch('./sites.json');
+        const r = await fetch('./sites.json', { cache: 'no-store' });
         if (!r.ok) throw new Error('sites.json ' + r.status);
         data = await r.json();
         if (!data || !Array.isArray(data.sites)) data = { sites: [] };
