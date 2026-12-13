@@ -27,7 +27,7 @@
       "icon": "🛍️",
       "title": "구매할 항목",
       "desc": "필요한 물건 · 구매 메모 · 분류별 정리",
-      "category": "생활·관리",
+      "category": "금융·소비",
       "url": "https://tokyo-flash.github.io/etc-Buying/",
       "repo": "etc-Buying",
       "iconImg": "icon-4.jpg"
@@ -37,20 +37,10 @@
       "icon": "💳",
       "title": "구독 관리",
       "desc": "구독 서비스 · 월 환산 비용 · 결제일 관리",
-      "category": "생활·관리",
+      "category": "금융·소비",
       "url": "https://tokyo-flash.github.io/subscription-manager/",
       "repo": "subscription-manager",
       "iconImg": "subscription-icon.jpg"
-    },
-    {
-      "id": "apps",
-      "icon": "📱",
-      "title": "보유 앱 아카이브",
-      "desc": "아이폰 앱 154개 · 12개 카테고리별 정리",
-      "category": "생활·관리",
-      "url": "https://tokyo-flash.github.io/apps-myown/",
-      "repo": "apps-myown",
-      "iconImg": "icon-5.jpg"
     },
     {
       "id": "return-roadmap",
@@ -113,11 +103,21 @@
       "iconImg": "icon-2.jpg"
     },
     {
+      "id": "apps",
+      "icon": "📱",
+      "title": "보유 앱 아카이브",
+      "desc": "아이폰 앱 154개 · 12개 카테고리별 정리",
+      "category": "애플",
+      "url": "https://tokyo-flash.github.io/apps-myown/",
+      "repo": "apps-myown",
+      "iconImg": "icon-5.jpg"
+    },
+    {
       "id": "iphone",
       "icon": "🩺",
       "title": "아이폰 분석 (FoxPeek)",
       "desc": "AssistiveTouch · 배터리/기기 점검 12단계",
-      "category": "기타·시뮬레이션",
+      "category": "애플",
       "url": "https://tokyo-flash.github.io/iphone-analyze/",
       "repo": "iphone-analyze",
       "iconImg": "icon-7.jpg"
