@@ -90,6 +90,24 @@
       "url": "https://tokyo-flash.github.io/cylinder-annulus-simulation/",
       "repo": "cylinder-annulus-simulation",
       "iconImg": "icon-8.jpg"
+    },
+    {
+      "id": "return-roadmap",
+      "icon": "🎓",
+      "title": "복학 로드맵",
+      "desc": "2027년 1학기 복학 준비 · 졸업 요건과 학점 계산",
+      "category": "학습·도구",
+      "url": "https://tokyo-flash.github.io/return-roadmap/",
+      "repo": "return-roadmap"
+    },
+    {
+      "id": "subscription-manager",
+      "icon": "💳",
+      "title": "구독 관리",
+      "desc": "구독 서비스 · 월 환산 비용 · 결제일 관리",
+      "category": "기록·정리",
+      "url": "https://tokyo-flash.github.io/subscription-manager/",
+      "repo": "subscription-manager"
     }
   ]
 }
