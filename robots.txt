@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://tokyo-flash.github.io/Archive-Github.io/sitemap.xml
+Disallow: /
