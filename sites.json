@@ -98,7 +98,7 @@
       "desc": "2027년 1학기 복학 준비 · 졸업 요건과 학점 계산",
       "category": "학습·도구",
       "url": "https://tokyo-flash.github.io/return-roadmap/",
-      "repo": "return-roadmap"
+      "repo": "return-roadmap", "iconImg": "roadmap-icon.jpg"
     },
     {
       "id": "subscription-manager",
@@ -107,7 +107,7 @@
       "desc": "구독 서비스 · 월 환산 비용 · 결제일 관리",
       "category": "기록·정리",
       "url": "https://tokyo-flash.github.io/subscription-manager/",
-      "repo": "subscription-manager"
+      "repo": "subscription-manager", "iconImg": "subscription-icon.jpg"
     }
   ]
 }
