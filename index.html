@@ -103,6 +103,14 @@
     @media (max-width: 640px) {
       .grid { grid-template-columns: minmax(0, 1fr); }
     }
+    .section-title {
+      grid-column: 1 / -1;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 14px 2px 0;
+    }
+    .section-title:first-child { margin-top: 2px; }
     .card {
       display: flex;
       align-items: center;
@@ -335,7 +343,6 @@
 
     <div class="controls">
       <input class="search" id="searchInput" placeholder="사이트 이름이나 설명 검색..." />
-      <div class="tabs" id="catTabs"></div>
     </div>
 
     <div class="grid" id="grid"></div>
@@ -351,9 +358,11 @@
       <input id="inDesc" placeholder="한 줄 설명" />
       <input id="inUrl" placeholder="URL (https://...)" />
       <select id="inCat">
-        <option value="여행·일상">여행·일상</option>
-        <option value="기록·정리">기록·정리</option>
-        <option value="학습·도구">학습·도구</option>
+        <option value="작업·자주 쓰는 것">작업·자주 쓰는 것</option>
+        <option value="생활·관리">생활·관리</option>
+        <option value="공부·학교">공부·학교</option>
+        <option value="여행·기록">여행·기록</option>
+        <option value="기타·시뮬레이션">기타·시뮬레이션</option>
       </select>
       <button class="btn-primary" id="addBtn">허브에 추가하기</button>
     </div>
@@ -422,7 +431,7 @@
     let lastFocusedEl = null;
     let isSaving = false;
 
-    const cats = ['전체', '여행·일상', '기록·정리', '학습·도구'];
+    const cats = ['작업·자주 쓰는 것', '생활·관리', '공부·학교', '여행·기록', '기타·시뮬레이션'];
 
     function esc(s) {
       return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -610,18 +619,13 @@
     }
 
     function render() {
-      document.getElementById('catTabs').innerHTML = cats.map(c =>
-        `<button class="tab ${activeCat === c ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
-      ).join('');
-
       const q = query.trim().toLowerCase();
       const matched = data.sites.filter(s =>
-        (activeCat === '전체' || s.category === activeCat) &&
         (!q || (s.title + ' ' + s.desc + ' ' + (s.repo || '')).toLowerCase().includes(q))
       );
-      // 작업톡방 카드는 항상 맨 위에 고정 (승보 님 지시 2026-12-12)
-      const isWorkroom = (s) => s.id === 'workroom' || extractRepo(s).toLowerCase() === 'muse-pickle-workingroom';
-      const filtered = matched.filter(isWorkroom).concat(matched.filter(s => !isWorkroom(s)));
+      // 카테고리 섹션 순서대로 펼친다 (승보 님 승인 2026-12-13)
+      const catRank = (s) => { const i = cats.indexOf(s.category); return i === -1 ? cats.length : i; };
+      const filtered = matched.slice().sort((a, b) => catRank(a) - catRank(b));
 
       const grid = document.getElementById('grid');
       const errEl = document.getElementById('loadError');
@@ -635,8 +639,11 @@
         return;
       }
 
+      let lastCat = null;
       grid.innerHTML = filtered.map(s => {
-        return `
+        const heading = s.category !== lastCat ? `<div class="section-title">${esc(s.category || '기타')}</div>` : '';
+        lastCat = s.category;
+        return heading + `
         <div class="card">
           <a class="card-link" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">
             <div class="icon-box">${s.iconImg ? `<img src="${esc(safeUrl(s.iconImg, true))}" alt="" data-fallback="${esc(s.icon || '🔗')}" onerror="this.parentNode.textContent=this.dataset.fallback||'🔗'">` : esc(s.icon || '🔗')}</div>
