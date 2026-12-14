@@ -23,7 +23,7 @@
       "iconImg": "backup-icon.jpg"
     },
     {
-      "id": "wishlist",
+      "id": "eventroom",        "icon": "🎟️",        "title": "이벤트 응모 보고 톡방",        "desc": "이벤트 응모 보고 공유",        "category": "작업·자주 쓰는 것",        "url": "https://tokyo-flash.github.io/Muse-Pickle-EventRoom/",        "repo": "Muse-Pickle-EventRoom"      },      {        "id": "wishlist",
       "icon": "🛍️",
       "title": "구매할 항목",
       "desc": "필요한 물건 · 구매 메모 · 분류별 정리",
